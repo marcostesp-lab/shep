@@ -1,0 +1,481 @@
+{
+ "version": "2026-12-16",
+ "mappings": [
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 1",
+   "indicator": "Emisiones de GEI",
+   "code": "env-ghg-scope1",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 1",
+   "indicator": "Emisiones de GEI",
+   "code": "env-ghg-scope2-location",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 1",
+   "indicator": "Emisiones de GEI",
+   "code": "env-ghg-scope2-market",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 1",
+   "indicator": "Emisiones de GEI",
+   "code": "env-ghg-scope3",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 1",
+   "indicator": "Emisiones de GEI",
+   "code": "env-ghg-total",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 2",
+   "indicator": "Huella de carbono",
+   "code": "env-ghg-total",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 3",
+   "indicator": "Intensidad de GEI de las empresas en las que se invierte",
+   "code": "env-ghg-total",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 3",
+   "indicator": "Intensidad de GEI de las empresas en las que se invierte",
+   "code": "fin-revenue",
+   "output_unit": "M EUR"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 3",
+   "indicator": "Intensidad de GEI de las empresas en las que se invierte",
+   "code": "env-ghg-intensity-revenue",
+   "output_unit": "tCO2e/M EUR"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 4",
+   "indicator": "Exposición frente a empresas activas en el sector de los combustibles fósiles",
+   "code": "env-fossil-active",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-consumption-nonrenewable",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-consumption-renewable",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-consumption-total",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-consumption-nonrenewable-share",
+   "output_unit": "%"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-production-nonrenewable",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-production-renewable",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 5",
+   "indicator": "Proporción de producción y consumo de energía no renovable",
+   "code": "env-energy-production-nonrenewable-share",
+   "output_unit": "%"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 6",
+   "indicator": "Intensidad de consumo de energía por sector de alto impacto climático",
+   "code": "org-nace-section",
+   "output_unit": "sección NACE"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 6",
+   "indicator": "Intensidad de consumo de energía por sector de alto impacto climático",
+   "code": "env-energy-consumption-total",
+   "output_unit": "GWh"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 6",
+   "indicator": "Intensidad de consumo de energía por sector de alto impacto climático",
+   "code": "fin-revenue",
+   "output_unit": "M EUR"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 6",
+   "indicator": "Intensidad de consumo de energía por sector de alto impacto climático",
+   "code": "env-energy-intensity-revenue",
+   "output_unit": "GWh/M EUR"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 7",
+   "indicator": "Actividades que afectan negativamente a zonas sensibles en cuanto a la biodiversidad",
+   "code": "env-biodiversity-sites-sensitive",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 7",
+   "indicator": "Actividades que afectan negativamente a zonas sensibles en cuanto a la biodiversidad",
+   "code": "env-biodiversity-negative-impact",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 8",
+   "indicator": "Emisiones al agua",
+   "code": "env-water-emissions",
+   "output_unit": "t"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 9",
+   "indicator": "Ratio de residuos peligrosos y residuos radiactivos",
+   "code": "env-waste-hazardous",
+   "output_unit": "t"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 9",
+   "indicator": "Ratio de residuos peligrosos y residuos radiactivos",
+   "code": "env-waste-radioactive",
+   "output_unit": "t"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 9",
+   "indicator": "Ratio de residuos peligrosos y residuos radiactivos",
+   "code": "env-waste-hazardous-total",
+   "output_unit": "t"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 10",
+   "indicator": "Infracciones de los principios del Pacto Mundial de las Naciones Unidas y de las Líneas Directrices de la OCDE para Empresas Multinacionales",
+   "code": "gov-ungc-violations",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 11",
+   "indicator": "Ausencia de procesos y mecanismos de cumplimiento para realizar un seguimiento del cumplimiento de los principios del Pacto Mundial y de las Líneas Directrices de la OCDE",
+   "code": "gov-ungc-policy",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 11",
+   "indicator": "Ausencia de procesos y mecanismos de cumplimiento para realizar un seguimiento del cumplimiento de los principios del Pacto Mundial y de las Líneas Directrices de la OCDE",
+   "code": "gov-grievance-mechanism",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 12",
+   "indicator": "Brecha salarial entre hombres y mujeres, sin ajustar",
+   "code": "soc-pay-hourly-male",
+   "output_unit": "EUR/hora"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 12",
+   "indicator": "Brecha salarial entre hombres y mujeres, sin ajustar",
+   "code": "soc-pay-hourly-female",
+   "output_unit": "EUR/hora"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 12",
+   "indicator": "Brecha salarial entre hombres y mujeres, sin ajustar",
+   "code": "soc-pay-gap-unadjusted",
+   "output_unit": "%"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 13",
+   "indicator": "Diversidad de género de la junta directiva",
+   "code": "gov-board-female",
+   "output_unit": "número"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 13",
+   "indicator": "Diversidad de género de la junta directiva",
+   "code": "gov-board-male",
+   "output_unit": "número"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 13",
+   "indicator": "Diversidad de género de la junta directiva",
+   "code": "gov-board-female-share",
+   "output_unit": "%"
+  },
+  {
+   "framework": "SFDR",
+   "requirement": "PIA 14",
+   "indicator": "Exposición a armas controvertidas",
+   "code": "gov-weapons-controversial",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "0. Variables comunes",
+   "indicator": "Ingresos",
+   "code": "fin-revenue",
+   "output_unit": "EUR"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "0. Variables comunes",
+   "indicator": "Plantilla (FTE)",
+   "code": "org-employees-fte",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "0. Variables comunes",
+   "indicator": "Plantilla media (FTE)",
+   "code": "org-employees-fte-average",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "1. Emisiones de GEI",
+   "indicator": "Emisiones de alcance 1",
+   "code": "env-ghg-scope1",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "1. Emisiones de GEI",
+   "indicator": "Emisiones de alcance 2",
+   "code": "env-ghg-scope2-market",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "1. Emisiones de GEI",
+   "indicator": "Emisiones de alcance 3",
+   "code": "env-ghg-scope3",
+   "output_unit": "tCO2e"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "1. Emisiones de GEI",
+   "indicator": "Materialidad del alcance 3",
+   "code": "env-ghg-scope3-material",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "2. Descarbonización",
+   "indicator": "Estrategia o plan de descarbonización",
+   "code": "env-decarb-strategy",
+   "output_unit": "opción"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "2. Descarbonización",
+   "indicator": "Objetivo de reducción de GEI a corto plazo",
+   "code": "env-decarb-target-short",
+   "output_unit": "opción"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "2. Descarbonización",
+   "indicator": "Objetivo de cero emisiones netas a largo plazo",
+   "code": "env-decarb-netzero-goal",
+   "output_unit": "opción"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "3. Consumo de energía renovable",
+   "indicator": "Consumo total de energía",
+   "code": "env-energy-consumption-total",
+   "output_unit": "kWh"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "3. Consumo de energía renovable",
+   "indicator": "Consumo de energía renovable",
+   "code": "env-energy-consumption-renewable",
+   "output_unit": "kWh"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "3. Consumo de energía renovable",
+   "indicator": "Porcentaje de energía renovable",
+   "code": "env-energy-consumption-renewable-share",
+   "output_unit": "%"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "4. Diversidad",
+   "indicator": "Número total de miembros del consejo",
+   "code": "gov-board-total",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "4. Diversidad",
+   "indicator": "Número de mujeres en el consejo",
+   "code": "gov-board-female",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "4. Diversidad",
+   "indicator": "Número total de miembros de la alta dirección",
+   "code": "gov-csuite-total",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "4. Diversidad",
+   "indicator": "Número de mujeres en la alta dirección",
+   "code": "gov-csuite-female",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "5. Accidentes laborales",
+   "indicator": "Número de accidentes laborales",
+   "code": "soc-injuries",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "5. Accidentes laborales",
+   "indicator": "Número de accidentes laborales mortales",
+   "code": "soc-fatalities",
+   "output_unit": "número"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "5. Accidentes laborales",
+   "indicator": "Días perdidos por accidente",
+   "code": "soc-days-lost-injury",
+   "output_unit": "días"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "6. Contrataciones netas y rotación",
+   "indicator": "Variación neta por adquisiciones y desinversiones",
+   "code": "soc-fte-change-ma",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "6. Contrataciones netas y rotación",
+   "indicator": "Contrataciones netas totales",
+   "code": "soc-hires-net-total",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "6. Contrataciones netas y rotación",
+   "indicator": "Contrataciones netas orgánicas",
+   "code": "soc-hires-net-organic",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "6. Contrataciones netas y rotación",
+   "indicator": "Rotación anual (número)",
+   "code": "soc-turnover-fte",
+   "output_unit": "FTE"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "6. Contrataciones netas y rotación",
+   "indicator": "Rotación anual (porcentaje)",
+   "code": "soc-turnover-rate",
+   "output_unit": "%"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "7. Compromiso de los empleados",
+   "indicator": "Encuesta periódica a empleados",
+   "code": "soc-survey-regular",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "7. Compromiso de los empleados",
+   "indicator": "Porcentaje de empleados que responde",
+   "code": "soc-survey-response-rate",
+   "output_unit": "%"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "7. Compromiso de los empleados",
+   "indicator": "Satisfacción de los empleados",
+   "code": "soc-satisfaction-measured",
+   "output_unit": "sí/no"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "7. Compromiso de los empleados",
+   "indicator": "Satisfacción de los empleados",
+   "code": "soc-satisfaction-method",
+   "output_unit": "texto"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "7. Compromiso de los empleados",
+   "indicator": "Puntuación de satisfacción",
+   "code": "soc-satisfaction-score",
+   "output_unit": "puntuación"
+  },
+  {
+   "framework": "EDCI",
+   "requirement": "8. Ciberseguridad",
+   "indicator": "Pruebas",
+   "code": "gov-cyber-testing",
+   "output_unit": "opción múltiple"
+  }
+ ]
+}

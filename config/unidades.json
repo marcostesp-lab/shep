@@ -1,0 +1,13 @@
+{
+ "version": "2026-12-16",
+ "notes": "Factores para convertir a la unidad canónica de cada dimensión. No se convierte entre dimensiones. Las proporciones se guardan como fracción (0 a 1) y se muestran como porcentaje.",
+ "dimensions": {
+  "energy": {"canonical": "MWh", "to_canonical": {"kWh": 0.001, "MWh": 1, "GWh": 1000, "GJ": 0.2777777777777778, "TJ": 277.77777777777777}, "exact": {"GJ": "1/3.6", "TJ": "1000/3.6"}},
+  "ghg": {"canonical": "tCO2e", "to_canonical": {"kgCO2e": 0.001, "tCO2e": 1, "ktCO2e": 1000}},
+  "mass": {"canonical": "t", "to_canonical": {"kg": 0.001, "t": 1, "kt": 1000}},
+  "currency": {"canonical": "EUR", "to_canonical": {"EUR": 1, "kEUR": 1000, "MEUR": 1000000},
+   "foreign_currency": {"source": "Tipo de cambio de referencia del Banco Central Europeo", "flow": "tipo medio del periodo", "stock": "tipo de cierre del periodo", "keep": ["importe original", "divisa original", "tipo aplicado", "fecha del tipo"]}}
+ },
+ "output_units": {"SFDR": {"energy": "GWh", "fin-revenue": "M EUR"}, "EDCI": {"energy": "kWh", "fin-revenue": "EUR"}},
+ "locale_number_format": {"es": {"decimal": ",", "thousands": "."}, "en": {"decimal": ".", "thousands": ","}}
+}

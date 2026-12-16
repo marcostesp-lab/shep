@@ -1,0 +1,44 @@
+{
+ "version": "2026-12-16",
+ "validation": {
+  "empty_value_blocks_submission": true,
+  "not_available_requires_reason": true,
+  "variation_warning": {"threshold": 0.20, "inclusive": false, "requires_comment": true, "blocks_submission": false,
+   "zero_rules": {"nonzero_to_zero": "warning", "zero_to_nonzero": "warning_change_from_zero", "zero_to_zero": "none", "no_previous_value": "none"}},
+  "unit_error_warning": {"ratio_min": 100, "ratio_max": 2500, "inclusive": true, "also_inverse": true, "requires_comment": true, "blocks_submission": false,
+   "message": "cita la relación observada y sugiere la unidad probable si coincide con un factor de la dimensión"},
+  "coherence_warning": {"threshold": 0.01, "applies_to": ["valor anual corregido frente al calculado desde trimestres", "entrada directa frente al valor calculado por fórmula"], "requires_comment": true, "blocks_submission": false},
+  "plausibility_warning": {"applies_to": "datos de naturaleza flujo con regla de cierre report", "condition": "valor anual menor que el acumulado de todos los trimestres validados y utilizables", "requires_comment": true, "blocks_submission": false},
+  "on_validate_unreturned_values_are_accepted": true
+ },
+ "annual_closing_rules": {
+  "values": {
+   "sum": "suma de los cuatro trimestres",
+   "last": "valor del último trimestre",
+   "avg": "media de los cuatro trimestres",
+   "any": "sí, si lo fue en algún trimestre validado; no, solo si lo fue en los cuatro",
+   "report": "el dato anual se informa de nuevo; los trimestres son solo referencia",
+   "formula": "dato derivado; se calcula a partir de los anuales de sus fuentes"
+  },
+  "defaults_by_nature_and_type": [
+   {"origin": "derived", "rule": "formula"},
+   {"type": "boolean", "temporal_nature": "flow", "rule": "any"},
+   {"type": "number", "temporal_nature": "flow", "canonical_unit": "%", "rule": "report"},
+   {"temporal_nature": "flow", "rule": "sum"},
+   {"temporal_nature": "stock", "rule": "last"},
+   {"temporal_nature": "average", "rule": "avg"}
+  ],
+  "resolution_order": ["excepción por participada y dato", "regla de la instancia por dato", "valor por defecto del catálogo"],
+  "if_fourth_quarter_not_requested": "report para todos los datos",
+  "allowed_by_type": {"number": ["sum", "last", "avg", "report"], "boolean": ["any", "last", "report"], "option": ["last", "report"], "text": ["last", "report"]},
+  "prefill": {"requires": "todos los trimestres que la regla necesita, validados", "pending_until_confirmed": true,
+   "pending_counts_as_filled": false, "pending_enters_partial_close": false, "pending_blocks_submission": true},
+  "requirements_for_real_application": ["los trimestres solicitados son propiedad de cada ejercicio o campaña", "cada envío conserva la regla que se le aplicó"]
+ },
+ "direct_entry": {
+  "precedence": ["la entrada directa prevalece sobre el cálculo", "las fuentes que falten se marcan como no disponibles con motivo", "nunca se reparte ni se estima un total entre sus componentes"],
+  "range": "el mismo que la validación del dato derivado en el catálogo"
+ },
+ "value_origin": ["entered", "formula", "quarters_confirmed", "quarters_corrected", "direct_entry"],
+ "submission_states": ["Borrador", "Enviado", "Devuelto", "Validado"]
+}

@@ -1,0 +1,1505 @@
+{
+ "version": "2026-12-16",
+ "source": "Hoja «Catálogo de datos ESG de Sfira», revisión 8",
+ "data_points": [
+  {
+   "code": "env-ghg-scope1",
+   "name": {
+    "es": "Emisiones de GEI de alcance 1",
+    "en": "Scope 1 GHG emissions"
+   },
+   "definition": {
+    "es": "Emisiones directas de gases de efecto invernadero de fuentes propias o controladas.",
+    "en": "Direct greenhouse gas (GHG) emissions from owned or controlled sources."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e",
+   "dimension": "ghg",
+   "input_units": [
+    "kgCO2e",
+    "tCO2e",
+    "ktCO2e"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-ghg-scope2-location",
+   "name": {
+    "es": "Emisiones de GEI de alcance 2, por ubicación",
+    "en": "Scope 2 GHG emissions, location-based"
+   },
+   "definition": {
+    "es": "Emisiones indirectas de la energía adquirida, calculadas con el factor medio de la red.",
+    "en": "Indirect emissions from purchased energy, calculated using the average grid emission factor."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e",
+   "dimension": "ghg",
+   "input_units": [
+    "kgCO2e",
+    "tCO2e",
+    "ktCO2e"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-ghg-scope2-market",
+   "name": {
+    "es": "Emisiones de GEI de alcance 2, por mercado",
+    "en": "Scope 2 GHG emissions, market-based"
+   },
+   "definition": {
+    "es": "Emisiones indirectas de la energía adquirida, calculadas con los factores de los contratos de suministro.",
+    "en": "Indirect emissions from purchased energy, calculated using the emission factors of supply contracts."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e",
+   "dimension": "ghg",
+   "input_units": [
+    "kgCO2e",
+    "tCO2e",
+    "ktCO2e"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-ghg-scope3",
+   "name": {
+    "es": "Emisiones de GEI de alcance 3",
+    "en": "Scope 3 GHG emissions"
+   },
+   "definition": {
+    "es": "Resto de emisiones indirectas de la cadena de valor, aguas arriba y aguas abajo.",
+    "en": "All other indirect emissions in the value chain, upstream and downstream."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e",
+   "dimension": "ghg",
+   "input_units": [
+    "kgCO2e",
+    "tCO2e",
+    "ktCO2e"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-ghg-total",
+   "name": {
+    "es": "Emisiones totales de GEI",
+    "en": "Total GHG emissions"
+   },
+   "definition": {
+    "es": "Suma de los alcances 1, 2 y 3, con el alcance 2 por mercado.",
+    "en": "Sum of Scopes 1, 2 and 3, with Scope 2 market-based."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e",
+   "dimension": "ghg",
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "derived",
+   "formula": "env-ghg-scope1 + env-ghg-scope2-market + env-ghg-scope3",
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "fin-revenue",
+   "name": {
+    "es": "Ingresos netos",
+    "en": "Net revenue"
+   },
+   "definition": {
+    "es": "Importe neto de la cifra de negocios del periodo, a nivel consolidado.",
+    "en": "Net turnover for the period, at consolidated level."
+   },
+   "type": "number",
+   "canonical_unit": "EUR",
+   "dimension": "currency",
+   "input_units": [
+    "EUR",
+    "kEUR",
+    "MEUR",
+    "ISO-4217"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-ghg-intensity-revenue",
+   "name": {
+    "es": "Intensidad de GEI sobre ingresos",
+    "en": "GHG intensity per revenue"
+   },
+   "definition": {
+    "es": "Emisiones totales de GEI por millón de euros de ingresos.",
+    "en": "Total GHG emissions per million euros of revenue."
+   },
+   "type": "number",
+   "canonical_unit": "tCO2e/M EUR",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "env-ghg-total / (fin-revenue / 1000000)",
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": false
+  },
+  {
+   "code": "env-fossil-active",
+   "name": {
+    "es": "Actividad en el sector de los combustibles fósiles",
+    "en": "Activity in the fossil fuel sector"
+   },
+   "definition": {
+    "es": "La empresa obtiene ingresos de la exploración, extracción, producción, transformación, almacenamiento, refino o distribución de combustibles fósiles.",
+    "en": "The company derives revenue from the exploration, extraction, production, processing, storage, refining or distribution of fossil fuels."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-consumption-nonrenewable",
+   "name": {
+    "es": "Consumo de energía no renovable",
+    "en": "Non-renewable energy consumption"
+   },
+   "definition": {
+    "es": "Energía consumida procedente de fuentes no renovables.",
+    "en": "Energy consumed from non-renewable sources."
+   },
+   "type": "number",
+   "canonical_unit": "MWh",
+   "dimension": "energy",
+   "input_units": [
+    "kWh",
+    "MWh",
+    "GWh",
+    "GJ",
+    "TJ"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-consumption-renewable",
+   "name": {
+    "es": "Consumo de energía renovable",
+    "en": "Renewable energy consumption"
+   },
+   "definition": {
+    "es": "Energía consumida procedente de fuentes renovables.",
+    "en": "Energy consumed from renewable sources."
+   },
+   "type": "number",
+   "canonical_unit": "MWh",
+   "dimension": "energy",
+   "input_units": [
+    "kWh",
+    "MWh",
+    "GWh",
+    "GJ",
+    "TJ"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-consumption-total",
+   "name": {
+    "es": "Consumo total de energía",
+    "en": "Total energy consumption"
+   },
+   "definition": {
+    "es": "Suma del consumo de energía renovable y no renovable.",
+    "en": "Sum of renewable and non-renewable energy consumption."
+   },
+   "type": "number",
+   "canonical_unit": "MWh",
+   "dimension": "energy",
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "derived",
+   "formula": "env-energy-consumption-nonrenewable + env-energy-consumption-renewable",
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "env-energy-consumption-nonrenewable-share",
+   "name": {
+    "es": "Proporción de consumo de energía no renovable",
+    "en": "Share of non-renewable energy consumption"
+   },
+   "definition": {
+    "es": "Consumo de energía no renovable sobre el consumo total.",
+    "en": "Non-renewable energy consumption as a share of total consumption."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "env-energy-consumption-nonrenewable / env-energy-consumption-total",
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entre 0 y 100 %",
+    "min": 0,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "env-energy-production-nonrenewable",
+   "name": {
+    "es": "Producción de energía no renovable",
+    "en": "Non-renewable energy production"
+   },
+   "definition": {
+    "es": "Energía producida a partir de fuentes no renovables.",
+    "en": "Energy produced from non-renewable sources."
+   },
+   "type": "number",
+   "canonical_unit": "MWh",
+   "dimension": "energy",
+   "input_units": [
+    "kWh",
+    "MWh",
+    "GWh",
+    "GJ",
+    "TJ"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-production-renewable",
+   "name": {
+    "es": "Producción de energía renovable",
+    "en": "Renewable energy production"
+   },
+   "definition": {
+    "es": "Energía producida a partir de fuentes renovables.",
+    "en": "Energy produced from renewable sources."
+   },
+   "type": "number",
+   "canonical_unit": "MWh",
+   "dimension": "energy",
+   "input_units": [
+    "kWh",
+    "MWh",
+    "GWh",
+    "GJ",
+    "TJ"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-production-nonrenewable-share",
+   "name": {
+    "es": "Proporción de producción de energía no renovable",
+    "en": "Share of non-renewable energy production"
+   },
+   "definition": {
+    "es": "Producción de energía no renovable sobre la producción total.",
+    "en": "Non-renewable energy production as a share of total production."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "env-energy-production-nonrenewable / (env-energy-production-nonrenewable + env-energy-production-renewable)",
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entre 0 y 100 %",
+    "min": 0,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "org-nace-section",
+   "name": {
+    "es": "Sección NACE de la actividad principal",
+    "en": "NACE section of main activity"
+   },
+   "definition": {
+    "es": "Sección de la clasificación NACE de la actividad principal; determina si la empresa pertenece a un sector de alto impacto climático (secciones A a H y L).",
+    "en": "NACE classification section of the main activity; determines whether the company belongs to a high impact climate sector (sections A to H and L)."
+   },
+   "type": "option",
+   "canonical_unit": "sección NACE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Sección NACE válida"
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-intensity-revenue",
+   "name": {
+    "es": "Intensidad de consumo de energía sobre ingresos",
+    "en": "Energy consumption intensity per revenue"
+   },
+   "definition": {
+    "es": "Consumo total de energía por millón de euros de ingresos.",
+    "en": "Total energy consumption per million euros of revenue."
+   },
+   "type": "number",
+   "canonical_unit": "GWh/M EUR",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "(env-energy-consumption-total / 1000) / (fin-revenue / 1000000)",
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": false
+  },
+  {
+   "code": "env-biodiversity-sites-sensitive",
+   "name": {
+    "es": "Centros en zonas sensibles en cuanto a la biodiversidad o cerca de ellas",
+    "en": "Sites in or near biodiversity-sensitive areas"
+   },
+   "definition": {
+    "es": "La empresa tiene centros u operaciones situados en zonas sensibles en cuanto a la biodiversidad o en sus proximidades.",
+    "en": "The company has sites or operations located in or near biodiversity-sensitive areas."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-biodiversity-negative-impact",
+   "name": {
+    "es": "Actividades con efecto negativo en zonas sensibles en cuanto a la biodiversidad",
+    "en": "Activities negatively affecting biodiversity-sensitive areas"
+   },
+   "definition": {
+    "es": "Las actividades de la empresa afectan negativamente a esas zonas.",
+    "en": "The company's activities negatively affect those areas."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "any",
+   "direct_entry": null
+  },
+  {
+   "code": "env-water-emissions",
+   "name": {
+    "es": "Emisiones al agua",
+    "en": "Emissions to water"
+   },
+   "definition": {
+    "es": "Toneladas de sustancias prioritarias, nitratos, fosfatos y plaguicidas vertidas al agua.",
+    "en": "Tonnes of priority substances, nitrates, phosphates and pesticides discharged to water."
+   },
+   "type": "number",
+   "canonical_unit": "t",
+   "dimension": "mass",
+   "input_units": [
+    "kg",
+    "t",
+    "kt"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-waste-hazardous",
+   "name": {
+    "es": "Residuos peligrosos generados",
+    "en": "Hazardous waste generated"
+   },
+   "definition": {
+    "es": "Toneladas de residuos peligrosos generados.",
+    "en": "Tonnes of hazardous waste generated."
+   },
+   "type": "number",
+   "canonical_unit": "t",
+   "dimension": "mass",
+   "input_units": [
+    "kg",
+    "t",
+    "kt"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-waste-radioactive",
+   "name": {
+    "es": "Residuos radiactivos generados",
+    "en": "Radioactive waste generated"
+   },
+   "definition": {
+    "es": "Toneladas de residuos radiactivos generados.",
+    "en": "Tonnes of radioactive waste generated."
+   },
+   "type": "number",
+   "canonical_unit": "t",
+   "dimension": "mass",
+   "input_units": [
+    "kg",
+    "t",
+    "kt"
+   ],
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "env-waste-hazardous-total",
+   "name": {
+    "es": "Residuos peligrosos y radiactivos generados",
+    "en": "Hazardous and radioactive waste generated"
+   },
+   "definition": {
+    "es": "Suma de residuos peligrosos y radiactivos.",
+    "en": "Sum of hazardous and radioactive waste."
+   },
+   "type": "number",
+   "canonical_unit": "t",
+   "dimension": "mass",
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "derived",
+   "formula": "env-waste-hazardous + env-waste-radioactive",
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "gov-ungc-violations",
+   "name": {
+    "es": "Infracciones de los principios del Pacto Mundial o de las Líneas Directrices de la OCDE",
+    "en": "Violations of the UN Global Compact principles or the OECD Guidelines"
+   },
+   "definition": {
+    "es": "La empresa ha estado implicada en infracciones de los principios del Pacto Mundial de las Naciones Unidas o de las Líneas Directrices de la OCDE para Empresas Multinacionales.",
+    "en": "The company has been involved in violations of the UN Global Compact principles or the OECD Guidelines for Multinational Enterprises."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "any",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-ungc-policy",
+   "name": {
+    "es": "Políticas de seguimiento del cumplimiento del Pacto Mundial y de las Líneas Directrices de la OCDE",
+    "en": "Policies to monitor compliance with the UN Global Compact and the OECD Guidelines"
+   },
+   "definition": {
+    "es": "La empresa dispone de políticas para realizar el seguimiento del cumplimiento de esos principios y directrices.",
+    "en": "The company has policies in place to monitor compliance with those principles and guidelines."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-grievance-mechanism",
+   "name": {
+    "es": "Mecanismo de gestión de reclamaciones o quejas",
+    "en": "Grievance/complaints handling mechanism"
+   },
+   "definition": {
+    "es": "La empresa dispone de mecanismos de gestión de reclamaciones o quejas para abordar las infracciones de esos principios y directrices.",
+    "en": "The company has grievance/complaints handling mechanisms to address violations of those principles and guidelines."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-pay-hourly-male",
+   "name": {
+    "es": "Remuneración bruta media por hora, hombres",
+    "en": "Average gross hourly earnings, men"
+   },
+   "definition": {
+    "es": "Remuneración bruta media por hora de los empleados varones.",
+    "en": "Average gross hourly earnings of male employees."
+   },
+   "type": "number",
+   "canonical_unit": "EUR/hora",
+   "dimension": "currency_rate",
+   "input_units": [
+    "EUR/hora",
+    "ISO-4217/hora"
+   ],
+   "temporal_nature": "average",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "> 0",
+    "min": 0,
+    "min_exclusive": true
+   },
+   "default_annual_closing_rule": "avg",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-pay-hourly-female",
+   "name": {
+    "es": "Remuneración bruta media por hora, mujeres",
+    "en": "Average gross hourly earnings, women"
+   },
+   "definition": {
+    "es": "Remuneración bruta media por hora de las empleadas.",
+    "en": "Average gross hourly earnings of female employees."
+   },
+   "type": "number",
+   "canonical_unit": "EUR/hora",
+   "dimension": "currency_rate",
+   "input_units": [
+    "EUR/hora",
+    "ISO-4217/hora"
+   ],
+   "temporal_nature": "average",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "> 0",
+    "min": 0,
+    "min_exclusive": true
+   },
+   "default_annual_closing_rule": "avg",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-pay-gap-unadjusted",
+   "name": {
+    "es": "Brecha salarial entre hombres y mujeres, sin ajustar",
+    "en": "Unadjusted gender pay gap"
+   },
+   "definition": {
+    "es": "Diferencia entre la remuneración bruta media por hora de hombres y mujeres, sobre la de los hombres.",
+    "en": "Difference between the average gross hourly earnings of men and women, relative to those of men."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "(soc-pay-hourly-male - soc-pay-hourly-female) / soc-pay-hourly-male",
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entre -100 y 100 %",
+    "min": -1,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "gov-board-female",
+   "name": {
+    "es": "Miembros del órgano de administración, mujeres",
+    "en": "Board members, women"
+   },
+   "definition": {
+    "es": "Número de mujeres en el órgano de administración de la participada al cierre del periodo.",
+    "en": "Number of women on the board of the portfolio company at period end."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-board-male",
+   "name": {
+    "es": "Miembros del órgano de administración, hombres",
+    "en": "Board members, men"
+   },
+   "definition": {
+    "es": "Número de hombres en el órgano de administración de la participada al cierre del periodo.",
+    "en": "Number of men on the board of the portfolio company at period end."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-board-female-share",
+   "name": {
+    "es": "Proporción de mujeres en el órgano de administración",
+    "en": "Share of women on the board"
+   },
+   "definition": {
+    "es": "Mujeres sobre el total de miembros del órgano de administración.",
+    "en": "Women as a share of total board members."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "gov-board-female / (gov-board-female + gov-board-male)",
+   "source_framework": "SFDR",
+   "validation": {
+    "text": "Entre 0 y 100 %",
+    "min": 0,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "gov-weapons-controversial",
+   "name": {
+    "es": "Exposición a armas controvertidas",
+    "en": "Exposure to controversial weapons"
+   },
+   "definition": {
+    "es": "La empresa participa en la fabricación o la venta de minas antipersonas, municiones en racimo, armas químicas o armas biológicas.",
+    "en": "The company is involved in the manufacture or sale of anti-personnel mines, cluster munitions, chemical weapons or biological weapons."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "SFDR",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-energy-consumption-renewable-share",
+   "name": {
+    "es": "Proporción de consumo de energía renovable",
+    "en": "Share of renewable energy consumption"
+   },
+   "definition": {
+    "es": "Consumo de energía renovable sobre el consumo total.",
+    "en": "Renewable energy consumption as a share of total consumption."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "env-energy-consumption-renewable / env-energy-consumption-total",
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entre 0 y 100 %",
+    "min": 0,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "env-ghg-scope3-material",
+   "name": {
+    "es": "Materialidad del alcance 3",
+    "en": "Scope 3 materiality"
+   },
+   "definition": {
+    "es": "Las emisiones de alcance 3 superan el 40 % del total de los alcances 1, 2 y 3.",
+    "en": "Scope 3 emissions exceed 40 % of the total of Scopes 1, 2 and 3."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "any",
+   "direct_entry": null
+  },
+  {
+   "code": "env-decarb-strategy",
+   "name": {
+    "es": "Estrategia o plan de descarbonización",
+    "en": "Decarbonisation strategy or plan"
+   },
+   "definition": {
+    "es": "Existencia de una estrategia o plan de descarbonización: no; sí, sin supervisión del consejo; sí, con supervisión del consejo.",
+    "en": "Existence of a decarbonisation strategy or plan: no; yes, without board oversight; yes, with board oversight."
+   },
+   "type": "option",
+   "canonical_unit": "opción",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Opción de la lista EDCI"
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-decarb-target-short",
+   "name": {
+    "es": "Objetivo de reducción de GEI a corto plazo",
+    "en": "Short-term GHG reduction target"
+   },
+   "definition": {
+    "es": "Objetivo de reducción de emisiones a 5-10 años, en cuatro niveles, desde su ausencia hasta un objetivo alineado con París y validado por un tercero.",
+    "en": "Emissions reduction target over a 5–10 year horizon, in four levels, ranging from none to a Paris-aligned target validated by a third party."
+   },
+   "type": "option",
+   "canonical_unit": "opción",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Opción de la lista EDCI"
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "env-decarb-netzero-goal",
+   "name": {
+    "es": "Objetivo de cero emisiones netas a largo plazo",
+    "en": "Long-term net zero target"
+   },
+   "definition": {
+    "es": "Objetivo de cero emisiones netas, en cuatro niveles, desde su ausencia hasta la alineación con cero neto en 2050 o antes.",
+    "en": "Net zero target, in four levels, ranging from none to alignment with net zero by 2050 or earlier."
+   },
+   "type": "option",
+   "canonical_unit": "opción",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Opción de la lista EDCI"
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "org-employees-fte",
+   "name": {
+    "es": "Plantilla al cierre",
+    "en": "FTEs at period end"
+   },
+   "definition": {
+    "es": "Empleados en equivalentes a tiempo completo al cierre del periodo.",
+    "en": "Employees in full-time equivalents (FTE) at period end."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "org-employees-fte-average",
+   "name": {
+    "es": "Plantilla media",
+    "en": "Average FTEs"
+   },
+   "definition": {
+    "es": "Media de empleados en equivalentes a tiempo completo durante el periodo.",
+    "en": "Average number of employees in full-time equivalents (FTE) during the period."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "average",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "avg",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-fte-change-ma",
+   "name": {
+    "es": "Variación neta de plantilla por adquisiciones y desinversiones",
+    "en": "Net change in FTEs from M&A"
+   },
+   "definition": {
+    "es": "Aumento o disminución de la plantilla debido a adquisiciones o desinversiones; admite valores negativos.",
+    "en": "Increase or decrease in FTEs due to acquisitions or divestitures (M&A); negative values allowed."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-hires-net-total",
+   "name": {
+    "es": "Contrataciones netas totales",
+    "en": "Total net new hires"
+   },
+   "definition": {
+    "es": "Plantilla al cierre del periodo menos plantilla al cierre del periodo anterior, incluido el efecto de adquisiciones y desinversiones.",
+    "en": "FTEs at period end minus FTEs at the end of the previous period, including the effect of acquisitions and divestitures."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "derived",
+   "formula": "org-employees-fte - org-employees-fte[periodo anterior]",
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": false
+  },
+  {
+   "code": "soc-hires-net-organic",
+   "name": {
+    "es": "Contrataciones netas orgánicas",
+    "en": "Organic net new hires"
+   },
+   "definition": {
+    "es": "Contrataciones netas totales menos la variación neta por adquisiciones y desinversiones.",
+    "en": "Total net new hires minus the net change in FTEs from acquisitions and divestitures."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "derived",
+   "formula": "soc-hires-net-total - soc-fte-change-ma",
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": false
+  },
+  {
+   "code": "soc-turnover-fte",
+   "name": {
+    "es": "Bajas de plantilla",
+    "en": "FTE turnover"
+   },
+   "definition": {
+    "es": "Empleados en equivalentes a tiempo completo que dejan la empresa en el periodo, sin contar adquisiciones ni desinversiones.",
+    "en": "Employees in full-time equivalents (FTE) who leave the company during the period, excluding acquisitions and divestitures."
+   },
+   "type": "number",
+   "canonical_unit": "FTE",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-turnover-rate",
+   "name": {
+    "es": "Tasa de rotación",
+    "en": "Turnover rate"
+   },
+   "definition": {
+    "es": "Bajas de plantilla sobre la plantilla media del periodo.",
+    "en": "FTE turnover as a share of average FTEs for the period."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "soc-turnover-fte / org-employees-fte-average",
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "≥ 0 %",
+    "min": 0,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "soc-injuries",
+   "name": {
+    "es": "Accidentes laborales",
+    "en": "Work-related injuries"
+   },
+   "definition": {
+    "es": "Número de accidentes de trabajo según la definición de la jurisdicción local, sin contar los accidentes in itinere.",
+    "en": "Number of work-related injuries as defined by the local jurisdiction, excluding commuting accidents."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-fatalities",
+   "name": {
+    "es": "Accidentes laborales mortales",
+    "en": "Work-related fatalities"
+   },
+   "definition": {
+    "es": "Número de fallecimientos por accidente de trabajo en el periodo.",
+    "en": "Number of deaths from work-related injuries in the period."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-days-lost-injury",
+   "name": {
+    "es": "Días perdidos por accidente laboral",
+    "en": "Days lost due to injury"
+   },
+   "definition": {
+    "es": "Días de incapacidad temporal por accidente de trabajo, sin contar el día del accidente.",
+    "en": "Days of temporary incapacity due to work-related injury, excluding the day of the injury."
+   },
+   "type": "number",
+   "canonical_unit": "días",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "sum",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "≥ 0",
+    "min": 0
+   },
+   "default_annual_closing_rule": "sum",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-board-total",
+   "name": {
+    "es": "Miembros del órgano de administración",
+    "en": "Board members"
+   },
+   "definition": {
+    "es": "Total de miembros del órgano de administración de la participada al cierre del periodo.",
+    "en": "Total number of board members of the portfolio company at period end."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "derived",
+   "formula": "gov-board-female + gov-board-male",
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "formula",
+   "direct_entry": true
+  },
+  {
+   "code": "gov-csuite-total",
+   "name": {
+    "es": "Miembros de la alta dirección",
+    "en": "C-suite members"
+   },
+   "definition": {
+    "es": "Primer ejecutivo y personas que le reportan directamente, sin contar asistentes, al cierre del periodo.",
+    "en": "The chief executive and their direct reports, excluding assistants, at period end."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-csuite-female",
+   "name": {
+    "es": "Miembros de la alta dirección, mujeres",
+    "en": "C-suite members, women"
+   },
+   "definition": {
+    "es": "Número de mujeres en la alta dirección al cierre del periodo.",
+    "en": "Number of women in the C-suite at period end."
+   },
+   "type": "number",
+   "canonical_unit": "número",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entero ≥ 0",
+    "min": 0,
+    "integer": true
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-survey-regular",
+   "name": {
+    "es": "Encuesta periódica a empleados",
+    "en": "Regular employee survey"
+   },
+   "definition": {
+    "es": "La empresa realiza una encuesta a empleados al menos cada dos años.",
+    "en": "The company conducts an employee survey at least every two years."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-survey-response-rate",
+   "name": {
+    "es": "Tasa de respuesta a la encuesta de empleados",
+    "en": "Employee survey response rate"
+   },
+   "definition": {
+    "es": "Porcentaje de empleados que responde a la encuesta.",
+    "en": "Percentage of employees who respond to the survey."
+   },
+   "type": "number",
+   "canonical_unit": "%",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "flow",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Entre 0 y 100 %",
+    "min": 0,
+    "max": 1,
+    "stored_as": "fraction"
+   },
+   "default_annual_closing_rule": "report",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-satisfaction-measured",
+   "name": {
+    "es": "Medición de la satisfacción de los empleados",
+    "en": "Measurement of employee satisfaction"
+   },
+   "definition": {
+    "es": "La empresa obtiene una puntuación de satisfacción de sus empleados.",
+    "en": "The company obtains an employee satisfaction score."
+   },
+   "type": "boolean",
+   "canonical_unit": "sí/no",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-satisfaction-method",
+   "name": {
+    "es": "Método de medición de la satisfacción",
+    "en": "Satisfaction measurement method"
+   },
+   "definition": {
+    "es": "Indicador de satisfacción utilizado, por ejemplo eNPS.",
+    "en": "Satisfaction metric used, for example eNPS."
+   },
+   "type": "text",
+   "canonical_unit": "texto",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "soc-satisfaction-score",
+   "name": {
+    "es": "Puntuación de satisfacción de los empleados",
+    "en": "Employee satisfaction score"
+   },
+   "definition": {
+    "es": "Puntuación más reciente del indicador de satisfacción utilizado.",
+    "en": "Most recent score of the satisfaction metric used."
+   },
+   "type": "number",
+   "canonical_unit": "puntuación",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": null,
+   "default_annual_closing_rule": "last",
+   "direct_entry": null
+  },
+  {
+   "code": "gov-cyber-testing",
+   "name": {
+    "es": "Pruebas de ciberseguridad",
+    "en": "Cybersecurity testing"
+   },
+   "definition": {
+    "es": "Actividades de gestión proactiva de vulnerabilidades en vigor: análisis programados, pruebas de intrusión, pruebas de seguridad en el ciclo de desarrollo, otras o ninguna.",
+    "en": "Proactive vulnerability management activities in place: scheduled scans, penetration testing, security testing in the development lifecycle, other or none."
+   },
+   "type": "option",
+   "canonical_unit": "opción múltiple",
+   "dimension": null,
+   "input_units": null,
+   "temporal_nature": "stock",
+   "aggregation": "none",
+   "origin": "entered",
+   "formula": null,
+   "source_framework": "EDCI",
+   "validation": {
+    "text": "Opciones de la lista EDCI"
+   },
+   "default_annual_closing_rule": "last",
+   "direct_entry": null,
+   "multiple": true
+  }
+ ]
+}
