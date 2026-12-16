@@ -6,7 +6,10 @@
   "ghg": {"canonical": "tCO2e", "to_canonical": {"kgCO2e": 0.001, "tCO2e": 1, "ktCO2e": 1000}},
   "mass": {"canonical": "t", "to_canonical": {"kg": 0.001, "t": 1, "kt": 1000}},
   "currency": {"canonical": "EUR", "to_canonical": {"EUR": 1, "kEUR": 1000, "MEUR": 1000000},
-   "foreign_currency": {"source": "Tipo de cambio de referencia del Banco Central Europeo", "flow": "tipo medio del periodo", "stock": "tipo de cierre del periodo", "keep": ["importe original", "divisa original", "tipo aplicado", "fecha del tipo"]}}
+   "foreign_currency": {"source": "Tipo de cambio de referencia del Banco Central Europeo", "flow": "tipo medio del periodo", "stock": "tipo de cierre del periodo", "keep": ["importe original", "divisa original", "tipo aplicado", "fecha del tipo"]}},
+  "currency_rate": {"canonical": "EUR/hora", "to_canonical": {"EUR/hora": 1},
+   "notes": "Importe por hora (remuneración bruta media por hora). Las demás divisas por hora se convierten con el tipo medio del periodo del Banco Central Europeo, con las mismas reglas de conservación que currency.",
+   "foreign_currency": {"source": "Tipo de cambio de referencia del Banco Central Europeo", "average": "tipo medio del periodo", "keep": ["importe original", "divisa original", "tipo aplicado", "fecha del tipo"]}}
  },
  "output_units": {"SFDR": {"energy": "GWh", "fin-revenue": "M EUR"}, "EDCI": {"energy": "kWh", "fin-revenue": "EUR"}},
  "locale_number_format": {"es": {"decimal": ",", "thousands": "."}, "en": {"decimal": ".", "thousands": ","}}

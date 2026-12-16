@@ -29,9 +29,11 @@ La instancia de cada gestora tiene cuatro roles. Una participada solo accede a s
 | Usuario de gestora     | Datos validados de sus participadas, valores provisionales de los cierres parciales, vista por fondo y avance en tiempo real de cada envío | Datos de una participada, cuando carga en su nombre            | Nada; puede forzar un cierre parcial                         |
 | Usuario de participada | Los datos de las participadas a las que está vinculado, de todos los periodos                                                              | El borrador de esas participadas, hasta el envío final         | Nada                                                         |
 
-La vía principal de carga es la propia participada. La carga delegada por la gestora o por Sfira sigue el mismo flujo de validación, y el registro conserva quién introdujo cada dato. Quien carga en nombre de una participada ve los valores que ha introducido aunque no estén validados.
+La vía principal de carga es la propia participada. La carga delegada por la gestora o por Sfira sigue el mismo flujo de validación, y el registro conserva quién introdujo cada dato. Quien carga en nombre de una participada ve los valores que ha introducido aunque no estén validados. Esa visibilidad es personal: no se extiende a otros usuarios de su organización y cesa respecto de un valor cuando otro usuario lo sustituye. La carga delegada no requiere activación previa: quien tenga permiso de carga introduce valores mientras el envío esté en borrador o devuelto. Nadie, tampoco Sfira, modifica un envío enviado o validado sin devolverlo o reabrirlo antes.
 
-Un usuario de participada puede estar vinculado a varias participadas, y accede a cada una por separado. Dentro de cada una ve, por defecto, todas sus unidades informantes, y Sfira puede limitar su acceso a una filial o ubicación concreta al darlo de alta. En ningún caso accede a datos de participadas a las que no esté vinculado ni a la vista por fondo. Los permisos se aplican en el servidor, no en la interfaz, y cada regla tiene su prueba automática.
+Los usuarios de gestora acceden a todas las participadas de la instancia; la primera versión no los limita por fondo. Cuando Sfira consulta las vistas de la gestora, ve exactamente lo que vería un usuario de gestora.
+
+Un usuario de participada puede estar vinculado a varias participadas, y accede a cada una por separado. Dentro de cada una ve, por defecto, todas sus unidades informantes, y Sfira puede limitar su acceso a una filial o ubicación concreta al darlo de alta. Un usuario así limitado introduce y consulta solo los valores de su unidad y los comentarios sobre ella; no envía el cuestionario ni accede al valor consolidado de la participada, a su avance global ni a su plan de acción. En ningún caso accede a datos de participadas a las que no esté vinculado ni a la vista por fondo. Los permisos se aplican en el servidor, no en la interfaz, y cada regla tiene su prueba automática.
 
 ### Permisos por módulo
 
@@ -56,11 +58,14 @@ La tabla siguiente desarrolla los permisos por módulo. Las celdas que dependen 
 | Catálogo y cuestionario: consultar                     | Sí                                            | Sí                                            | No                                                   | No                                                                     |
 | Catálogo y cuestionario: modificar                     | Sí, mediante configuración                    | No                                            | No                                                   | No                                                                     |
 | Usuarios, fondos, participadas y participaciones       | Sí                                            | No                                            | No                                                   | No                                                                     |
+| Reglas de cierre anual: configurar                     | Sí                                            | Sí                                            | No                                                   | No                                                                     |
 | Registro de auditoría                                  | Sí                                            | Sí                                            | No                                                   | No                                                                     |
+
+Algunas celdas se interpretan del modo siguiente. La negativa de consulta del catálogo y del cuestionario a la gestora y a la participada se refiere a la pantalla del catálogo, con sus fórmulas y correspondencias; ambas ven el nombre y la definición de los datos que consultan o informan. La modificación del catálogo «mediante configuración» significa que no existe pantalla ni operación de servidor para editarlo. Las notas que Sfira puede añadir a un plan de acción son notas de avance, con autor y fecha.
 
 ## Modelo de datos
 
-El modelo separa tres planos: la estructura de la cartera y de cada participada, el catálogo de datos y los valores comunicados en cada periodo. Cada valor se guarda como un registro único por dato, unidad informante y periodo, que es la forma que permite explotarlo en tablas y gráficas y compararlo entre participadas y entre periodos.
+El modelo separa tres planos: la estructura de la cartera y de cada participada, el catálogo de datos y los valores comunicados en cada periodo. Cada valor se guarda como un registro único por dato, unidad informante y envío, del que se obtienen la campaña y el periodo, que es la forma que permite explotarlo en tablas y gráficas y compararlo entre participadas y entre periodos.
 
 | Entidad               | Qué representa                                                                                                                         | Relaciones principales                                                       |
 |-----------------------|----------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
@@ -75,12 +80,12 @@ El modelo separa tres planos: la estructura de la cartera y de cada participada,
 | Correspondencia       | Qué dato satisface qué requisito de qué marco                                                                                          | Une dato y marco                                                             |
 | Cuestionario          | Una selección versionada de datos del catálogo                                                                                         | Agrupa datos                                                                 |
 | Campaña               | La solicitud de un cuestionario para un periodo, con fechas de apertura y cierre                                                       | Une cuestionario y periodo                                                   |
-| Valor                 | El valor de un dato para una unidad informante y un periodo, con unidad, comentario, marca de estimación o motivo de no disponibilidad | Une dato, unidad informante y periodo                                        |
+| Valor                 | El valor de un dato para una unidad informante en un envío, con unidad, comentario, marca de estimación o motivo de no disponibilidad   | Une dato, unidad informante y envío; el periodo es el de la campaña del envío |
 | Envío                 | El conjunto de valores de una participada en una campaña y su estado                                                                   | Uno por participada y campaña                                                |
 | Usuario               | Una persona con acceso, su rol y su organización                                                                                       | Vinculado a Sfira, a la gestora o a una participada                          |
 | Registro de auditoría | Cada alta, cambio, envío, validación y acceso relevante, con autor y fecha                                                             | Referencia a la entidad afectada                                             |
 
-Cada participada informa una sola vez por campaña, con independencia del número de fondos en los que esté presente. Puede hacerlo de forma consolidada o por unidad informante; en el segundo caso, el valor de la participada se obtiene aplicando la regla de agregación de cada dato.
+Cada participada informa una sola vez por campaña, con independencia del número de fondos en los que esté presente. Varias campañas pueden referirse al mismo periodo; en ese caso, las vistas y exportaciones toman, para cada participada, dato y periodo, el valor del envío validado más reciente. Puede hacerlo de forma consolidada o por unidad informante; en el segundo caso, el valor de la participada se obtiene aplicando la regla de agregación de cada dato.
 
 El periodo anual se identifica por el año. Una participada cuyo ejercicio fiscal no coincide con el año natural informa según su propio ejercicio, que se asigna al año en que termina: un ejercicio de septiembre de 2025 a agosto de 2026 es su año 2026. La plataforma no recalcula ni ajusta esos datos, y solo anota el mes de cierre de cada participada a título informativo.
 
@@ -123,7 +128,7 @@ Cuando dos marcos piden magnitudes de definición distinta, cada una es un dato 
 | Fórmula             | Solo en los derivados: operación sobre otros códigos                                                                                   |
 | Validaciones        | Rangos plausibles y variación admisible entre periodos                                                                                 |
 
-Los datos derivados no se introducen, sino que se calculan a partir de otros códigos. La intensidad de carbono, por ejemplo, resulta de dividir la suma de env-ghg-scope1 y env-ghg-scope2 entre fin-revenue. El cálculo se efectúa sobre valores validados del mismo periodo y de la misma unidad informante, y queda sin valor cuando falta alguno de sus componentes.
+Los datos derivados no se introducen, sino que se calculan a partir de otros códigos. La intensidad de carbono, por ejemplo, resulta de dividir la suma de env-ghg-scope1 y env-ghg-scope2 entre fin-revenue. El cálculo se efectúa sobre los valores del mismo envío y de la misma unidad informante, y queda sin valor cuando falta alguno de sus componentes. Durante el borrador se calcula en el momento, como referencia para quien carga; los valores derivados se almacenan con la instantánea de cada cierre parcial y al validar el envío, de modo que la gestora solo ve derivados almacenados.
 
 Un dato derivado puede admitir entrada directa, para el caso en que la participada conoce el resultado pero no sus componentes, como unas emisiones totales sin desglose por alcance. La entrada directa prevalece sobre el cálculo y queda registrada como tal. Los componentes que falten se marcan como no disponibles, con su motivo, y no se estiman ni se reparten a partir del total. Si existen todos los componentes y el valor introducido difiere más de un 1 % del calculado, se genera un aviso de coherencia que exige comentario. Las vistas que requieren el desglose tratan a esa participada como sin dato en los componentes.
 
@@ -131,11 +136,11 @@ La naturaleza temporal determina la relación entre trimestres y año: en los fl
 
 Existe una tercera naturaleza, la media del periodo, para magnitudes como la plantilla media o la remuneración media por hora, que no se acumulan entre trimestres ni se toman al cierre. Una fórmula puede referirse además al valor de un código en el periodo anterior, como requiere la variación de plantilla entre dos cierres.
 
-La relación entre los trimestres y el dato anual no es fija, sino que depende de una regla de cierre anual configurable, porque varía entre gestoras, participadas y datos. La regla admite cuatro valores: suma de los cuatro trimestres, valor del último trimestre, media de los cuatro trimestres, o información nueva del dato anual sin que los trimestres lo determinen. Se resuelve en tres niveles, de los que prevalece el más específico: el valor por defecto del catálogo según la naturaleza temporal del dato, la configuración de la instancia por dato y la excepción por participada y dato. Cuando la gestora no solicita el cuarto trimestre y pasa del tercero al cierre anual, el dato anual se informa siempre de nuevo.
+La relación entre los trimestres y el dato anual no es fija, sino que depende de una regla de cierre anual configurable, porque varía entre gestoras, participadas y datos. La regla admite seis valores: suma de los cuatro trimestres; valor del último trimestre; media de los cuatro trimestres; para los datos de sí o no, afirmativo si lo fue en algún trimestre validado; información nueva del dato anual, sin que los trimestres lo determinen; y, para los datos derivados, cálculo por fórmula a partir de los valores anuales de sus fuentes. Los valores admitidos para cada tipo de dato figuran en la configuración de reglas. Se resuelve en tres niveles, de los que prevalece el más específico: el valor por defecto del catálogo según la naturaleza temporal del dato, la configuración de la instancia por dato y la excepción por participada y dato. Cuando la gestora no solicita el cuarto trimestre y pasa del tercero al cierre anual, el dato anual se informa siempre de nuevo.
 
-Con una regla de suma, último trimestre o media, y validados los trimestres que la regla requiere, el campo anual se presenta relleno con el valor resultante, señalado como calculado desde trimestres. La participada lo confirma o lo corrige; mientras no lo confirme, no cuenta como cumplimentado, no entra en un cierre parcial e impide el envío. Si el valor corregido difiere más de un 1 % del calculado, se genera un aviso de coherencia que exige comentario. Cuando el dato anual se informa de nuevo, el campo no se rellena y los trimestres disponibles se muestran solo como referencia; en los flujos, un valor anual inferior al acumulado de los trimestres informados genera un aviso. El origen del valor queda registrado en todos los casos, y las reglas las configura Sfira.
+Con una regla de suma, último trimestre o media, y validados los trimestres que la regla requiere, el campo anual se presenta relleno con el valor resultante, señalado como calculado desde trimestres. La participada lo confirma o lo corrige; mientras no lo confirme, no cuenta como cumplimentado, no entra en un cierre parcial e impide el envío. Si el valor corregido difiere más de un 1 % del calculado, se genera un aviso de coherencia que exige comentario. Cuando el dato anual se informa de nuevo, el campo no se rellena y los trimestres disponibles se muestran solo como referencia; en los flujos, un valor anual inferior al acumulado de los trimestres informados genera un aviso. El origen del valor queda registrado en todos los casos. Las reglas de la instancia y las excepciones por participada las configura Sfira; la gestora no las modifica y la participada no consulta sus excepciones.
 
-En la aplicación real, los trimestres que se solicitan son una propiedad de cada ejercicio o campaña y no de la instancia en su conjunto, de modo que un cambio no altere lo que se muestra de ejercicios ya cerrados. Cada envío conserva además la regla de cierre que se le aplicó: la modificación posterior de una regla no recalcula los envíos validados. El control de plausibilidad de un dato que se informa de nuevo compara con el acumulado de todos los trimestres validados del ejercicio. La confirmación de un valor calculado al avanzar de pregunta se comunica al usuario y puede deshacerse.
+En la aplicación real, los trimestres que se solicitan son una propiedad de cada ejercicio o campaña y no de la instancia en su conjunto, de modo que un cambio no altere lo que se muestra de ejercicios ya cerrados. Cada envío conserva además la regla de cierre que se le aplicó. Mientras está en borrador, el envío sigue la regla vigente; la regla queda fijada en el envío cada vez que se envía, y de nuevo si se devuelve y se reenvía. La modificación posterior de una regla no recalcula los envíos enviados ni validados. El control de plausibilidad de un dato que se informa de nuevo compara con el acumulado de todos los trimestres validados del ejercicio. La confirmación de un valor calculado al avanzar de pregunta se comunica al usuario y puede deshacerse.
 
 El catálogo y el cuestionario se modifican mediante configuración gestionada por Sfira, sin pantalla de edición. Los ingresos constituyen un único dato, que sirve tanto a la cifra neta de negocios como a los ingresos brutos de EDCI. La energía admite en la entrada kWh, MWh, GWh, GJ y TJ. El dato de pruebas de ciberseguridad es de selección múltiple, como en EDCI. El dato de sector de alto impacto climático ofrece las secciones A a H y L de la NACE, a cotejar con el texto del reglamento antes de su carga. En inglés se emplean los términos FTE turnover para las bajas de plantilla y per revenue en las intensidades.
 
@@ -184,7 +189,7 @@ Las reglas siguientes están confirmadas.
 
 - Al validar un envío, los datos que Sfira no haya devuelto se consideran aceptados.
 
-- Un envío reabierto pasa al estado devuelto con todos sus datos editables, y la gestora ve sus valores como provisionales hasta la nueva validación.
+- Un envío reabierto pasa al estado devuelto con todos sus datos editables. Al reabrir se toma una instantánea de los valores validados, que la gestora ve como provisionales hasta la nueva validación o hasta un cierre parcial posterior, que la sustituye.
 
 - El cierre parcial puede forzarse sobre un envío en borrador, enviado o devuelto.
 
@@ -280,7 +285,7 @@ Cada criterio se comprueba con una prueba automática. Los de permisos se ejecut
 
 - Un usuario de participada no obtiene del servidor valores, comentarios ni iniciativas de una participada a la que no esté vinculado, tampoco mediante peticiones directas.
 
-- Un usuario limitado a una unidad informante no accede a las demás unidades de su participada.
+- Un usuario limitado a una unidad informante no accede a las demás unidades de su participada, al valor consolidado ni a su plan de acción, y no puede enviar el cuestionario.
 
 - Un usuario de gestora no obtiene valores de un envío sin validar, salvo los de la instantánea de un cierre parcial y los que él mismo haya cargado.
 
@@ -288,7 +293,7 @@ Cada criterio se comprueba con una prueba automática. Los de permisos se ejecut
 
 **Flujo del dato**
 
-- Un envío en estado enviado o validado rechaza cualquier modificación de la participada.
+- Un envío en estado enviado o validado rechaza cualquier modificación, también de quien carga en nombre de la participada y de Sfira.
 
 - Cada cambio de estado, cierre parcial, validación y reapertura genera una entrada en el registro de auditoría, con autor y fecha.
 
@@ -346,7 +351,7 @@ El acceso es exclusivamente por invitación: solo entran las direcciones de corr
 
 - **Inicio de sesión.** Cuenta corporativa de Microsoft como vía principal y enlace de un solo uso al correo como alternativa. La plataforma no almacena contraseñas.
 
-- **Segundo factor.** Obligatorio para los usuarios de Sfira y de la gestora. Los usuarios de participada que entran con su cuenta de Microsoft heredan el que imponga su empresa. A los que entran con enlace al correo no se les exige uno adicional, y el riesgo se acota con enlaces de un solo uso y corta validez y con sesiones que caducan.
+- **Segundo factor.** Obligatorio para los usuarios de Sfira y de la gestora, que entran solo con su cuenta corporativa de Microsoft y no pueden usar el enlace al correo; el segundo factor lo aporta su cuenta, y la forma en que la plataforma comprueba que se ha empleado se fija con el ingeniero revisor. Los usuarios de participada que entran con su cuenta de Microsoft heredan el que imponga su empresa. A los que entran con enlace al correo no se les exige uno adicional, y el riesgo se acota con enlaces de un solo uso y corta validez y con sesiones que caducan.
 
 - **Permisos.** Reglas aplicadas en el servidor, con pruebas automáticas que se ejecutan antes de cada despliegue.
 
